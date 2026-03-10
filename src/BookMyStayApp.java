@@ -1,23 +1,30 @@
-/**
- * BookMyStayApp
- *
- * Entry point for the Hotel Booking Management System.
- * Displays the welcome message when the application starts.
- *
- * @author bloodybelly
- * @version 1.0
- */
-
 public class BookMyStayApp {
 
     public static void main(String[] args) {
 
-        System.out.println("=================================");
-        System.out.println("     Welcome to BookMyStay");
-        System.out.println("   Hotel Booking System v1.0");
-        System.out.println("=================================");
+        System.out.println("===== BookMyStay Hotel System v1.0 =====");
 
-        System.out.println("Application started successfully.");
-        System.out.println("Application terminating...");
+        Room singleRoom = new SingleRoom();
+        Room doubleRoom = new DoubleRoom();
+        Room suiteRoom = new SuiteRoom();
+
+        int singleAvailable = 5;
+        int doubleAvailable = 3;
+        int suiteAvailable = 2;
+
+        System.out.println("\nRoom Details\n");
+
+        singleRoom.displayRoomDetails();
+        System.out.println("Available: " + singleAvailable);
+
+        System.out.println();
+
+        doubleRoom.displayRoomDetails();
+        System.out.println("Available: " + doubleAvailable);
+
+        System.out.println();
+
+        suiteRoom.displayRoomDetails();
+        System.out.println("Available: " + suiteAvailable);
     }
 }

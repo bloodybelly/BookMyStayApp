@@ -1,0 +1,18 @@
+public abstract class Room {
+
+    protected String roomType;
+    protected int beds;
+    protected double pricePerNight;
+
+    public Room(String roomType, int beds, double pricePerNight) {
+        this.roomType = roomType;
+        this.beds = beds;
+        this.pricePerNight = pricePerNight;
+    }
+
+    public void displayRoomDetails() {
+        System.out.println("Room Type: " + roomType);
+        System.out.println("Beds: " + beds);
+        System.out.println("Price per night: ₹" + pricePerNight);
+    }
+}
