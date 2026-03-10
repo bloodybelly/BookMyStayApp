@@ -1,33 +1,32 @@
+import java.util.ArrayList;
+import java.util.List;
+
 public class BookMyStayApp {
 
     public static void main(String[] args) {
 
         System.out.println("===== BookMyStay Hotel System v1.0 =====");
 
-        // Room objects
+        // Create room objects
         Room singleRoom = new SingleRoom();
         Room doubleRoom = new DoubleRoom();
         Room suiteRoom = new SuiteRoom();
 
-        // Centralized inventory
+        // Store rooms in a list
+        List<Room> rooms = new ArrayList<>();
+        rooms.add(singleRoom);
+        rooms.add(doubleRoom);
+        rooms.add(suiteRoom);
+
+        // Initialize inventory
         RoomInventory inventory = new RoomInventory();
 
-        System.out.println("\n--- Room Details ---\n");
+        // Search service
+        RoomSearchService searchService = new RoomSearchService();
 
-        singleRoom.displayRoomDetails();
-        System.out.println("Available: " + inventory.getAvailability("Single Room"));
+        // Guest searches for rooms
+        searchService.searchAvailableRooms(inventory, rooms);
 
-        System.out.println();
-
-        doubleRoom.displayRoomDetails();
-        System.out.println("Available: " + inventory.getAvailability("Double Room"));
-
-        System.out.println();
-
-        suiteRoom.displayRoomDetails();
-        System.out.println("Available: " + inventory.getAvailability("Suite Room"));
-
-        // Display full inventory
-        inventory.displayInventory();
+        System.out.println("\nSearch completed. System state unchanged.");
     }
 }
